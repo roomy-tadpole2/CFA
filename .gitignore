@@ -1,0 +1,16 @@
+# 1. 先忽略所有内容
+**
+
+!.cmd
+!.note
+!.gitignore
+
+!*/
+!code/
+!code/**
+
+code/Animation/tmp/
+
+code/content/figure/
+
+matlab/orig/

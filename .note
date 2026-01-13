@@ -1,0 +1,54 @@
+单个视频文件夹处理
+
+1. 在powershell控制台中切换到目录D:\_DANNCE_repo\dannce-release_dev2-ljj，之后执行makesyncfile操作
+    ...
+2. 执行paramCams.m产生calibration文件夹
+    ...
+3. 执行Copy_of_example.m产生labels文件夹
+    ...
+    至
+    %% Save to DANNCE format
+
+    % labelGui.exportDannce('framesToLabel',startframe:endframe)
+    %第一次选择有sync的文件夹，第二次选择labels文件夹
+    labelGui.exportDannce('framesToLabel',gt3d)
+
+4. 开始执行com-prediction和dannce-prediction
+
+-------------------------------------------------------------------
+
+extrinsic/intrinsic 预处理
+
+1. 创建压缩的videos目录并调用ffmpeg生成压缩后的intrinsic校准视频
+
+(此时可以先开始sync部分以提高计算机利用率)
+
+2. 执行calibration_intrinsic_checkerboard.m的前两节来生成cam_intrinsics.mat
+
+3. 修改extrinsic图片名称
+
+4. 执行calibration_extrinsic_Lframe.m的前三节来获得camera_params.mat
+
+# sync
+
+python dannce/utils/makeSyncFiles.py E:\小鼠行为学视频\dannce-test\20250221test-A\20250221_9_2_2A\videos 60 22
+
+python dannce/utils/makeSyncFiles.py E:\小鼠行为学视频\dannce-test\20250221test-B\20250221_9_2_1B\videos 60 22
+
+# ffmpeg
+
+ffmpeg -i E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos\Camera1\0.mp4 -r 10 E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos2\Camera1\0.mp4
+ffmpeg -i E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos\Camera2\0.mp4 -r 10 E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos2\Camera2\0.mp4
+ffmpeg -i E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos\Camera3\0.mp4 -r 10 E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos2\Camera3\0.mp4
+ffmpeg -i E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos\Camera4\0.mp4 -r 10 E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos2\Camera4\0.mp4
+ffmpeg -i E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos\Camera5\0.mp4 -r 10 E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos2\Camera5\0.mp4
+ffmpeg -i E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos\Camera6\0.mp4 -r 10 E:\小鼠行为学视频\dannce-test\20250221test\20250221intrinsicA\videos2\Camera6\0.mp4
+
+
+#chunks
+
+SaveVideoChunk(3,3.5,"View3D_3d5.mp4")
+SaveVideoChunk(4,4.5,"View3D_4d5.mp4")
+SaveVideoChunk(5,5.5,"View3D_5d5.mp4")
+SaveVideoChunk(6,6.5,"View3D_6d5.mp4")
+SaveVideoChunk(7,7.5,"View3D_7d5.mp4")
